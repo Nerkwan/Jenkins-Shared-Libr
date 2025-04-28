@@ -1,8 +1,8 @@
 #!/usr/bin/env groovy
-def call(String imageName) {
+def call() {
     echo "building the image..."
     withCredentials([usernamePassword(credentialsId:'nexus-docker-repo', passwordVariable:'PASS', usernameVariable:'USER')]) {
-            sh "docker build -t $imageName ."
+            sh "docker build -t spring-homework:1.0 ."
             sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 192.168.122.159:8083"
             sh "docker push 192.168.122.159:8083/spring-homework:1.0"
     }
