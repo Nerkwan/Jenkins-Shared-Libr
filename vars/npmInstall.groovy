@@ -1,4 +1,4 @@
 #!/usr/bin/env groovy
 def call(){
-    sh "npm install"
+    sh "npm install express"
 }
