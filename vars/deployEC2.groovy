@@ -4,8 +4,6 @@ def call(){
     def dockerComposeCmd = "docker-compose -f docker-compose.yaml up --detach"
     def ec2Instance = "ec2-user@52.59.224.51"
     withCredentials([usernamePassword(credentialsId:'nexus-docker-repo', passwordVariable:'PASS', usernameVariable:'USER')]) {
-        sh "echo '${USER}'"
-        sh "echo '${PASS}'"
         sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 158.160.178.106:8083"
     }
     sshagent(['ec2-server-key']){
