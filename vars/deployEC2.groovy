@@ -7,7 +7,7 @@ def call(){
         sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 84.201.150.57:8083"
     }
     sshagent(['ec2-server-key']){
-        sh "scp -o StrictHostKeyChecking=no -v docker-compose.yaml ${ec2Instance}:/home/ec2-user"
-        sh "ssh -o StrictHostKeyChecking=no -v ${ec2Instance} ${dockerComposeCmd}"
+        sh "scp -o StrictHostKeyChecking=no docker-compose.yaml ${ec2Instance}:/home/ec2-user"
+        sh "ssh -o StrictHostKeyChecking=no ${ec2Instance} ${dockerComposeCmd}"
     }
 }
