@@ -4,6 +4,6 @@ def call() {
     withCredentials([usernamePassword(credentialsId:'nexus-docker-repo', passwordVariable:'PASS', usernameVariable:'USER')]) {
             sh "docker build -t 84.201.150.57:8083/spring-homework:1.1 ."
             sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 84.201.150.57:8083"
-            sh "docker push 84.201.150.57:8083/spring-homework:1.1"
+            sh "docker push 84.201.150.57:8083/spring-homework:1.0"
     }
 }
