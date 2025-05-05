@@ -4,7 +4,7 @@ def call(){
     def dockerComposeCmd = "docker-compose -f docker-compose.yaml up --detach"
     def ec2Instance = "ec2-user@52.59.224.51"
     withCredentials([usernamePassword(credentialsId:'nexus-docker-repo', passwordVariable:'PASS', usernameVariable:'USER')]) {
-        sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 84.201.150.57:8083"
+        sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 158.160.184.151:8083"
     }
     sshagent(['ec2-server-key']){
         sh "scp -o StrictHostKeyChecking=no docker-compose.yaml ${ec2Instance}:/home/ec2-user"

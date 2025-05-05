@@ -2,8 +2,8 @@
 def call() {
     echo "building the image..."
     withCredentials([usernamePassword(credentialsId:'nexus-docker-repo', passwordVariable:'PASS', usernameVariable:'USER')]) {
-            sh "docker build -t 84.201.150.57:8083/spring-homework:1.0 ."
-            sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 84.201.150.57:8083"
-            sh "docker push 84.201.150.57:8083/spring-homework:1.0"
+            sh "docker build -t 158.160.184.151:8083/spring-homework:1.0 ."
+            sh "echo '${PASS}' | docker login -u '${USER}' --password-stdin 158.160.184.151:8083"
+            sh "docker push 158.160.184.151:8083/spring-homework:1.0"
     }
 }
