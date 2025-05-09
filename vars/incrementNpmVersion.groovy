@@ -5,7 +5,10 @@ def call() {
     sh 'git config --global user.name "Jenkins CI"'
     /*sh 'npm version patch'*/
     /*def matcher = readFile('package.json') =~ '"version" (.+)'*/
-    def versionCmd = sh(script: 'npm pkg get version --workspaces=false | tr -d \"', returnStdout: true).trim()
+    def versionCmd = sh(
+            script: 'npm pkg get version --workspaces=false | tr -d \\"',
+            returnStdout: true
+    ).trim()
     env.IMAGE_NAME = "${versionCmd}-$BUILD_NUMBER"
     sh "echo ${IMAGE_NAME}"
 
