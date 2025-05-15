@@ -5,5 +5,5 @@ def call(){
     sh "rm -f README.md"
     sh "rm -rf aws"
     sh "unzip awscliv2.zip"
-    sh "sudo bash ./aws/install"
+    sh "./aws/install"
 }
