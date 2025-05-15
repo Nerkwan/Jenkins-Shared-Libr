@@ -5,5 +5,6 @@ def call(){
     sh "rm -f README.md"
     sh "rm -rf aws"
     sh "unzip awscliv2.zip"
+    sh "chmod -R 755 /usr/local/aws-cli/"
     sh "./aws/install"
 }
