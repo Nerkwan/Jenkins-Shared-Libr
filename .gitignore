@@ -14,7 +14,8 @@ out/
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
-
+deployEC2Old.groovy
+dockerPushECR.groovy
 
 ### NetBeans ###
 /nbproject/private/
