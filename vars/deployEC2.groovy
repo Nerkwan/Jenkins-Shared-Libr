@@ -2,7 +2,7 @@
 def call(){
     echo "Deploying docker image to EC2..."
     def dockerComposeCmd = "docker-compose -f docker-compose.yaml up --detach"
-    def ec2Instance = "ec2-user@3.121.40.150"
+    def ec2Instance = "ec2-user@18.194.88.97"
     withCredentials([aws(accessKeyVariable: 'AWS_ACCESS_KEY_ID', credentialsId: 'aws-ecr', secretKeyVariable: 'AWS_SECRET_ACCESS_KEY')]) {
         sh "aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin 971915514289.dkr.ecr.eu-central-1.amazonaws.com"
         sshagent(['ec2-server-key']) {
