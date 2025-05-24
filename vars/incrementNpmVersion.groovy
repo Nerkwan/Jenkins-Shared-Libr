@@ -10,5 +10,5 @@ def call() {
     ).trim()
     env.IMAGE_NAME = "${versionCmd}-$BUILD_NUMBER"
     sh "echo ${IMAGE_NAME}"
-    export TAG="$IMAGE_NAME"
+    sh "export TAG=$IMAGE_NAME"
 }
