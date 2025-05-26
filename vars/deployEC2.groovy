@@ -1,7 +1,7 @@
 #!/usr/bin/env groovy
 def call(){
     echo "Deploying docker image to EC2..."
-    def tagShellCmd = "bash ./tag-var.sh ${TAG}"
+    def tagShellCmd = "bash ./tag-var.sh ${IMAGE_NAME}"
     /*def dockerComposeCmd = "docker-compose -f docker-compose.yaml up --detach"*/
     def ec2Instance = "ec2-user@18.195.122.242"
     sshagent(['ec2-server-key']) {
